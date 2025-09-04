@@ -1,0 +1,34 @@
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    border: solid 3px gray;
+    width: 30rem;
+    padding: 10px 10px 30px;
+}
+
+.joinroom {
+    margin: 5vh auto 1vh;
+    display: flex;
+    justify-content: center;
+}
+
+.roomstuff{
+    max-width: 30rem;
+    min-width: none;
+}
+
+
+
+.joinbutton{
+    width: 100%;
+
+}
+
+@media only screen and (max-width: 600px){
+
+    .roomstuff input {
+    min-width: 3vw;
+}
+}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+    <div class="joinroom">
+        <label>help</label>
+        <input type="text" placeholder="Name" name="name" value="{{name}}"/>
+        
+    </div>
+    <div class="roomstuff">
+        <label>Gimme a Room</label>
+        <input type="text" placeholder="Room ID" name="roomid" value="{{roomid}}"/>
+        <button type="submit" name="join">Join Room</button>
+    </div>
+    <button type="submit" class="joinbutton" name="create">Create a Room</button>
+</form>
+{% if error %}
+<div>
+<ul>
+    <li>{{error}}</li>
+</ul>
+</div>
+{% endif %}
+{% endblock %}

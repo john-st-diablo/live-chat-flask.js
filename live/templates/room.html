@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div>
+    <h2>Chat Room: {{room}}</h2>
+    <div class="messages" id="messages"></div>
+    <div>
+        <input 
+            type="text" 
+            rows="3" 
+            name="message" 
+            id="message"/>
+        <button type="button" name="send" id="send-btn" onClick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var socketio = io();
+
+    const messages = document.getElementById("messages");
+
+    const createMessage = (name, msg) => {
+        const content = `
+        <div>
+            <span>
+                <strong>${name}</strong>: ${msg}
+            </span>
+            <span>
+            </span>
+
+
+        </div>       
+        `;
+
+        messages.innerHTML += content;
+    };
+
+    socketio.on("message", (data) => {
+        createMessage(data.name, data.message)
+    })
+    
+    // what to do when we click send button
+    const sendMessage = () => {
+        const message = document.getElementById("message");
+        if (message.value == "") return;
+    socketio.emit("message", {data: message.value});
+    message.value = "";
+    };
+
+</script>
+
+
+{% endblock%}
